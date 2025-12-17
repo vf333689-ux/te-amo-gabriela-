@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Te Amo Gabi ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3') no-repeat center center fixed; background-size: cover;
+      background-size: 400% 400%;
+      animation: fondo 10s ease infinite;
+      overflow: hidden;
+    }
+
+    @keyframes fondo {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      max-width: 360px;
+      width: 90%;
+      animation: latido 1.5s infinite;
+      z-index: 2;
+    }
+
+    @keyframes latido {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    h1 {
+      color: #e63946;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #333;
+      font-size: 1.05em;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin: 15px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    button {
+      margin-top: 15px;
+      background: #e63946;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .corazon {
+      position: absolute;
+      font-size: 20px;
+      animation: flotar 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(100vh); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÚSICA (YouTube) -->
+  <!-- IMPORTANTE: En celulares la música solo suena cuando tocas el botón -->
+  <iframe id="musica" width="0" height="0"
+    src="https://www.youtube.com/embed/b1KQx6vGZtA?enablejsapi=1"
+    frameborder="0"
+    allow="autoplay; encrypted-media">
+  </iframe>
+
+  <div class="card">
+    <h1>Te amo Gabi ❤️</h1>
+
+    <img src="gato-rosas.jpg" alt="Gatito con rosas">
+     
+    <p>
+      Para ti, Gabi 🌹<br>
+      Con todo mi amor,<br>
+      <strong>de tu querido Pato 🐥❤️</strong>
+    </p>
+
+    <button onclick="iniciarTodo()">▶ Toca aquí amor 💖</button>
+  </div>
+
+  <script>
+    function iniciarTodo() {
+      // Reproducir música
+      const iframe = document.getElementById('musica');
+      iframe.src = "https://www.youtube.com/embed/v=ixLPADNTgBI?autoplay=1&loop=1&playlist=v=ixLPADNTgBI";
+
+      alert("Gabi, te amo hoy, mañana y siempre ❤️");
+    }
+
+    function crearCorazon() {
+      const corazon = document.createElement('div');
+      corazon.className = 'corazon';
+      corazon.innerHTML = '❤️';
+      corazon.style.left = Math.random() * 100 + 'vw';
+      corazon.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.body.appendChild(corazon);
+
+      setTimeout(() => corazon.remove(), 6000);
+    }
+
+    setInterval(crearCorazon, 400);
+  </script>
+
+</body>
+</html>
